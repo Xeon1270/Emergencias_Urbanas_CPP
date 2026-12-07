@@ -1,0 +1,50 @@
+name: Compilar para Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+
+      - name: Configurar CMake
+        shell: pwsh
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR" "-DCMAKE_CXX_FLAGS=/utf-8"
+
+      - name: Compilar
+        shell: pwsh
+        run: cmake --build build --config Release --parallel
+
+      - name: Empaquetar aplicacion
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path portable | Out-Null
+          Copy-Item build/Release/EmergenciasUrbanas.exe portable/EmergenciasUrbanas.exe
+          & "$env:QT_ROOT_DIR/bin/windeployqt.exe" --release --dir portable portable/EmergenciasUrbanas.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path portable/Qt6Widgets.dll)) { throw "Falta Qt6Widgets.dll" }
+          if (!(Test-Path portable/platforms/qwindows.dll)) { throw "Falta qwindows.dll" }
+
+      - name: Publicar ZIP para Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: EmergenciasUrbanas-Windows-x64
+          path: portable/
+          if-no-files-found: error
