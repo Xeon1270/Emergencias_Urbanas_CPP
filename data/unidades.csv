@@ -1,0 +1,7 @@
+﻿nombre,ubicacion,tipo,disponible
+Ambulancia Cruz Roja Sur,2,Medica,true
+Ambulancia Hospital General,4,Medica,true
+Ambulancia Hospital Norte,5,Medica,true
+Bomberos Centro,0,Incendio,true
+Bomberos Norte,1,Incendio,true
+Proteccion Civil,3,Rescate,true
