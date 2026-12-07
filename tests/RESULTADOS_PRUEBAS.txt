@@ -1,0 +1,36 @@
+APROBADA | BFS: cadena de tres vertices
+APROBADA | BFS: vertice aislado
+APROBADA | BFS: grafo vacio
+APROBADA | BFS: ciudad con dos sectores
+APROBADA | DFS: cadena de tres vertices
+APROBADA | DFS: vertice aislado
+APROBADA | DFS: grafo vacio
+APROBADA | DFS: ciudad con dos sectores
+APROBADA | Bipartito: cadena
+APROBADA | Bipartito: triangulo
+APROBADA | Bipartito: enlace mas vertice aislado
+APROBADA | Bipartito: K(1,1) sin nodos aislados
+APROBADA | Bipartito: ciudad
+APROBADA | Arbol: cadena
+APROBADA | Arbol: triangulo
+APROBADA | Arbol: grafo desconectado
+APROBADA | Arbol: vertice unico
+APROBADA | Arbol: ciudad
+APROBADA | Dijkstra: cadena con pesos
+APROBADA | Dijkstra: destino aislado
+APROBADA | Dijkstra: mismo origen y destino
+APROBADA | Dijkstra: origen fuera de rango
+APROBADA | Dijkstra: ciudad de 0 a 17
+APROBADA | Dijkstra: ciudad de 0 a 19 sin ruta
+APROBADA | Kruskal: triangulo minimo
+APROBADA | Kruskal: grafo desconectado
+APROBADA | Kruskal: vertice unico
+APROBADA | Kruskal: ciudad costo 810
+APROBADA | Edmonds: dos recursos dos incidentes
+APROBADA | Edmonds: un recurso para dos incidentes
+APROBADA | Edmonds: vertice aislado
+APROBADA | Edmonds: grafo general triangular
+APROBADA | Edmonds: cuatro incidentes cubiertos
+APROBADA | Edmonds: cinco incidentes tras conectar sector
+
+TOTAL: 34 aprobadas, 0 fallidas

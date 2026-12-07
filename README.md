@@ -79,7 +79,17 @@ CMakeLists.txt        Configuración de compilación
 
 ## Pruebas y documentación
 
-- [Casos de prueba manuales](tests/CASOS_DE_PRUEBA.md)
+Se ejecutaron **34 comprobaciones directas del núcleo C++**, con **34 resultados aprobados** y **0 fallos**. Adicionalmente, se registraron once evidencias de ejecución en Windows. La verificación se realiza sin CTest.
+
+Para compilar y ejecutar las pruebas del núcleo con `g++`, desde la raíz del repositorio:
+
+```bash
+g++ -std=c++17 -O2 -Isrc -Isrc/algoritmos tests/pruebas_algoritmos.cpp src/datos.cpp src/algoritmos/*.cpp -o pruebas_algoritmos
+./pruebas_algoritmos
+```
+
+- [Casos de prueba y resultados](tests/CASOS_DE_PRUEBA.md)
+- [Registro de las 34 comprobaciones](tests/RESULTADOS_PRUEBAS.txt)
 - [Informe técnico completo](docs/INFORME_PROYECTO.pdf)
 - [Evidencias gráficas](docs/evidencias/)
 
