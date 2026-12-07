@@ -1,0 +1,12 @@
+build/
+cmake-build-*/
+.vscode/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.log
+.DS_Store
+.cache/
